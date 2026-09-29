@@ -706,4 +706,4 @@ $$
 
 [Back to Pixel-Based Density Approximation](#pixel-based-density-approximation)
 
-[Back to Table of Contents](Pixel-Based Density Approximation: Hopalong Attractor (Python))
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)

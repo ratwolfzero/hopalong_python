@@ -630,7 +630,7 @@ ISBN-10: 3922508502, ISBN-13: 978-3922508502.
 - **S<sub>x</sub>, S<sub>y</sub>**: Scaling factors for x and y coordinates, calculated as:
 
 $$
-S_x = \frac{W}{x_{\text{max}} - x_{\text{min}}}, \quad S_y = \frac{H}{y_{\text{max}} - y_{\text{min}}}
+S_x = \frac{W-1}{x_{\text{max}} - x_{\text{min}}}, \quad S_y = \frac{H-1}{y_{\text{max}} - y_{\text{min}}}
 $$
   
 - **p<sub>i</sub>**: The pixel coordinates corresponding to trajectory point t<sub>i</sub>  

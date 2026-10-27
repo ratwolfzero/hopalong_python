@@ -5,6 +5,11 @@
 [![DOI](https://zenodo.org/badge/915892006.svg)](https://doi.org/10.5281/zenodo.18811880)
 
 ![Header Image](./Documentation/Figure_0.png)
+
+> **Despite its common name, Hopalong is not an attractor.**
+> The map preserves area (Jacobian determinant 1), so nothing contracts onto an attracting set; the familiar picture is
+> the footprint of a single orbit from (0, 0), and other starting points can give different pictures.
+> For the regular and chaotic regions behind this, see [Hopalong Phase Space](https://github.com/ratwolfzero/hopalong_phase_space).
   
 - [Pixel-Based Density Approximation: Hopalong Attractor (Python)](#pixel-based-density-approximation-hopalong-attractor-python)
   - [Abstract](#abstract)

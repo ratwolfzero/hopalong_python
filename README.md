@@ -1,6 +1,6 @@
 <!--markdownlint-disable MD033 MD041-->
 
-# Pixel-Based Density Approximation: Hopalong "Attractor" (Python)
+# Pixel-Based Density Approximation: Hopalong Map (Python)
 
 [![DOI](https://zenodo.org/badge/915892006.svg)](https://doi.org/10.5281/zenodo.18811880)
 
@@ -11,7 +11,7 @@
 > the footprint of a single orbit from (0, 0), and other starting points can give different pictures.
 > For the regular and chaotic regions behind this, see [Hopalong Phase Space](https://github.com/ratwolfzero/hopalong_phase_space).
   
-- [Pixel-Based Density Approximation: Hopalong "Attractor" (Python)](#pixel-based-density-approximation-hopalong-attractor-python)
+- [Pixel-Based Density Approximation: Hopalong Map (Python)](#pixel-based-density-approximation-hopalong-map-python)
   - [Abstract](#abstract)
     - [Historical Context](#historical-context)
     - [The Hopalong Map Functions](#the-hopalong-map-functions)
@@ -30,7 +30,7 @@
       - [Summary](#summary)
       - [Conclusions](#conclusions)
     - [Application of Copysign (Math Module) as a Signum Function](#application-of-copysign-math-module-as-a-signum-function)
-    - [Special Constellations and Edge Cases of the Attractor](#special-constellations-and-edge-cases-of-the-attractor)
+    - [Special Constellations and Edge Cases of the Map](#special-constellations-and-edge-cases-of-the-map)
     - [Optional Features](#optional-features)
   - [Performance Optimization](#performance-optimization)
     - [Just-In-Time Compilation (JIT)](#just-in-time-compilation-jit)
@@ -357,7 +357,7 @@ Example Parameters Yielding Intricate Patterns When Using `copysign`:
 
 - a = 1, b =1, c = 1
 
-### Special Constellations and Edge Cases of the Attractor
+### Special Constellations and Edge Cases of the Map
 
 Certain parameter sets lead to periodic or near-periodic orbits, even when using the `copysign` function. In these cases, the map's trajectory revisits a limited number of distinct points repeatedly, resulting in high-density cycles. Such cycles frequently occur at the map's boundary.
 

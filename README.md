@@ -1,20 +1,20 @@
 <!--markdownlint-disable MD033 MD041-->
 
-# Pixel-Based Density Approximation: Hopalong Attractor (Python)
+# Pixel-Based Density Approximation: Hopalong "Attractor" (Python)
 
 [![DOI](https://zenodo.org/badge/915892006.svg)](https://doi.org/10.5281/zenodo.18811880)
 
 ![Header Image](./Documentation/Figure_0.png)
 
-> **Despite its common name, Hopalong is not an attractor.**
+> **Despite its common name, Hopalong is not an map.**
 > The map preserves area (Jacobian determinant 1), so nothing contracts onto an attracting set; the familiar picture is
 > the footprint of a single orbit from (0, 0), and other starting points can give different pictures.
 > For the regular and chaotic regions behind this, see [Hopalong Phase Space](https://github.com/ratwolfzero/hopalong_phase_space).
   
-- [Pixel-Based Density Approximation: Hopalong Attractor (Python)](#pixel-based-density-approximation-hopalong-attractor-python)
+- [Pixel-Based Density Approximation: Hopalong "Attractor" (Python)](#pixel-based-density-approximation-hopalong-attractor-python)
   - [Abstract](#abstract)
     - [Historical Context](#historical-context)
-    - [The Hopalong Attractor Functions](#the-hopalong-attractor-functions)
+    - [The Hopalong Map Functions](#the-hopalong-map-functions)
     - [Computational Approach](#computational-approach)
   - [Requirements](#requirements)
   - [Usage](#usage)
@@ -58,13 +58,13 @@
 
 ### Historical Context
 
-The *Hopalong*<top>*<top> attractor, authored by Barry Martin of Aston University in Birmingham, England [[2](#references)],  
-was popularized by A.K. Dewdney in the September 1986 issue of *Scientific American*. In Germany, the *Hopalong* attractor gained further popularity through an algorithm called *HÜPFER* in the article *Psychotapeten* published in *Spektrum der Wissenschaft*. [[3](#references)].  
+The *Hopalong*<top>*<top> Map, authored by Barry Martin of Aston University in Birmingham, England [[2](#references)],  
+was popularized by A.K. Dewdney in the September 1986 issue of *Scientific American*. In Germany, the *Hopalong* map gained further popularity through an algorithm called *HÜPFER* in the article *Psychotapeten* published in *Spektrum der Wissenschaft*. [[3](#references)].  
 <sub>*Nicknamed by A.K. Dewdney.</sub>  
 
-### The Hopalong Attractor Functions
+### The Hopalong Map Functions
 
-The mathematical definition of the Hopalong attractor is given by the following system of recursive functions, defined in [[2](#references)]:
+The mathematical definition of the Hopalong map is given by the following system of recursive functions, defined in [[2](#references)]:
 
 $$
 \large
@@ -78,8 +78,8 @@ $$
 Where:
 
 - The sequence starts from the initial point (x<sub>0</sub> , y<sub>0</sub>) = (0 , 0).
-- x<sub>n</sub> and y<sub>n</sub> represent the coordinates at the n-th iteration of the attractor.
-- a, b, and c are parameters influencing the attractor's dynamics.
+- x<sub>n</sub> and y<sub>n</sub> represent the coordinates at the n-th iteration of the map.
+- a, b, and c are parameters influencing the map's dynamics.
 - *sgn* is the *signum* function. However, the programs use [`math.copysign()`](#application-of-copysign-math-module-as-a-signum-function) , which is defined as follows:
 
 $$
@@ -92,12 +92,12 @@ $$
 
 ### Computational Approach
 
-The available Python programs calculate and visualize the attractor by iterating the described function system.
+The available Python programs calculate and visualize the map by iterating the described function system.
 
 Goal:
 
 - **Visual Representation**:
-The attractor is rendered as a density heatmap, with color intensity reflecting areas of high or low point concentration.
+The map is rendered as a density heatmap, with color intensity reflecting areas of high or low point concentration.
 
 - **Efficiency**:
 Large numbers of iterations are computed with low memory usage and high processing speed.
@@ -106,7 +106,7 @@ Core Algorithm:
 
 The algorithm consists of two main passes:
 
-- **First Pass**: Determines the spatial extent of the attractor trajectory.
+- **First Pass**: Determines the spatial extent of the map trajectory.
 
 - **Second Pass**: Maps the sequentially generated trajectory points in continuous space directly to a discrete pixel grid, keeping track of the number of pixel hits used to generate the density heatmap matrix.  
 For a more in-depth look, consult [Pixel-Based Density Approximation](#pixel-based-density-approximation)
@@ -115,7 +115,7 @@ Just-in-time (JIT) compilation is applied and supported by a low-complexity code
 
 For details regarding two-pass strategy, see [Two-Pass Approach](#two-pass-approach)
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -169,7 +169,7 @@ Otherwise, please comment out the corresponding code fragments in the import sec
             #calculate_and_display_resource_usage(start_time, end_time)
         ...
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -179,9 +179,9 @@ Otherwise, please comment out the corresponding code fragments in the import sec
 
 When you run the programs, you will be prompted to enter the following parameters, which determine the behavior of the Hopalong Attractor:
 
-- **a (float or integer)**: The first parameter affecting the attractor's dynamics.
-- **b (float or integer)**: The second parameter affecting the attractor's dynamics.
-- **c (float or integer)**: The third parameter affecting the attractor's dynamics.
+- **a (float or integer)**: The first parameter affecting the map's dynamics.
+- **b (float or integer)**: The second parameter affecting the map's dynamics.
+- **c (float or integer)**: The third parameter affecting the map's dynamics.
 - **n (integer)**: The number of iterations to run (e.g. 1e6, 1_000_000 or 1000000).
 
 **Example Parameters**:
@@ -195,7 +195,7 @@ Experimenting with different values of these parameters will yield diverse and i
 
 ### Output
 
-The programs generate a visual representation of the attractor trajectory as a density heatmap, where color intensity reflects the frequency of points visited (hit counts). Lighter areas indicate regions of higher density, highlighting the attractor's intricate structure. The generated density heatmap matrix also supports a 3D representation by mapping normalized density values along the Z-axis.
+The programs generate a visual representation of the map trajectory as a density heatmap, where color intensity reflects the frequency of points visited (hit counts). Lighter areas indicate regions of higher density, highlighting the map's intricate structure. The generated density heatmap matrix also supports a 3D representation by mapping normalized density values along the Z-axis.
 
 **Basic Version 2D**
 ![EBasic Version 2D](./Documentation/Figure_1.png)
@@ -209,7 +209,7 @@ The programs generate a visual representation of the attractor trajectory as a d
 **Extended Version**
 ![Extended Version](./Documentation/Figure_4.png)
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -217,15 +217,15 @@ The programs generate a visual representation of the attractor trajectory as a d
 
 ### Program Variants
 
-- Basic: Calculates and displays the Hopalong attractor as a 2D density heatmap with an integrated color bar.
+- Basic: Calculates and displays the Hopalong map as a 2D density heatmap with an integrated color bar.
   
-- Basic 2D/3D: Adds the ability to visualize the attractor in 3D by mapping normalized density values along the Z-axis. Users can select the visualization mode at runtime.
+- Basic 2D/3D: Adds the ability to visualize the map in 3D by mapping normalized density values along the Z-axis. Users can select the visualization mode at runtime.
   
 - Extended: Incorporates all features of the Basic version (except the color bar) and includes additional statistics as well as a visualization of the pixel hit count distribution.
 
 Examples of outputs can be found in the "Usage" section above.
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -248,7 +248,7 @@ Examples of outputs can be found in the "Usage" section above.
 
 ##### Pixel-Based Approximation
   
-This ***generative method*** creates a density heatmap matrix by mapping trajectory points directly to discrete pixels. Each pixel corresponds to a specific region in continuous space, with emergent density patterns arising from the interaction between the attractor's dynamics and the discretization process.
+This ***generative method*** creates a density heatmap matrix by mapping trajectory points directly to discrete pixels. Each pixel corresponds to a specific region in continuous space, with emergent density patterns arising from the interaction between the map's dynamics and the discretization process.
 
 - Impact of Image Resolution:
   
@@ -258,7 +258,7 @@ This ***generative method*** creates a density heatmap matrix by mapping traject
 
 ##### Histogram-Based Estimation  
 
-Using `np.histogram2d(..., density=True)`, this ***analytic method*** divides the continuous space into a grid of equal-area bins and counts the number of trajectory points that fall into each bin. The counts are then normalized by the total number of points and the bin area, resulting in a density matrix representing relative point distributions across the entire space for quantitative analysis. The density patterns, similar to the pixel-based approach, arise from the interplay between the attractor's dynamics and the bin grid configuration.
+Using `np.histogram2d(..., density=True)`, this ***analytic method*** divides the continuous space into a grid of equal-area bins and counts the number of trajectory points that fall into each bin. The counts are then normalized by the total number of points and the bin area, resulting in a density matrix representing relative point distributions across the entire space for quantitative analysis. The density patterns, similar to the pixel-based approach, arise from the interplay between the map's dynamics and the bin grid configuration.
 
 - Impact of bin size:
 
@@ -266,7 +266,7 @@ Using `np.histogram2d(..., density=True)`, this ***analytic method*** divides th
 
   - Larger bins (lower bin count) increase density contrast by concentrating normalized density values in fewer, larger bins but reduce precision.
 
-Note: Kernel Density Estimation (KDE) may provide more accurate density estimates, especially in scenarios such as the Hopalong attractor where dense and sparse regions coexist, as it smoothes and adjusts for such variations. However, due to the high computational cost, it was unsuitable for this study. Similarly, smoothing the density heatmap matrix using `scipy.ndimage.gaussian_filter`, which resembles a KDE-like effect, was avoided as it changes the number of pixel hits despite improving visualization.
+Note: Kernel Density Estimation (KDE) may provide more accurate density estimates, especially in scenarios such as the Hopalong map where dense and sparse regions coexist, as it smoothes and adjusts for such variations. However, due to the high computational cost, it was unsuitable for this study. Similarly, smoothing the density heatmap matrix using `scipy.ndimage.gaussian_filter`, which resembles a KDE-like effect, was avoided as it changes the number of pixel hits despite improving visualization.
 
 #### Visualization of Aggregated Density Distribution
 
@@ -320,13 +320,13 @@ The images were rendered as follows:
 | a = 0.7, b = 0.4, c = 0     | n = 200,000,000 | 0.9914 | 0.9944 | 0.9280 |
 | a = -55, b = -1, c = -42    | n = 200,000,000 | 0.9780 | 0.9809 | 0.9877 |
 
-**Matrix Similarity with Periodic Orbit: A 3-Cycle Example** --> [Special Constellations and Edge Cases](#special-constellations-and-edge-cases-of-the-attractor)
+**Matrix Similarity with Periodic Orbit: A 3-Cycle Example** --> [Special Constellations and Edge Cases](#special-constellations-and-edge-cases-of-the-map)
 
 | Parameters          | Iterations    | PCC    | CS     | SSIM   |
 | ------------------- | ------------- | ------ | ------ | ------ |
 | a = 5, b = 5, c = 0 | n = 1,000,000 | 1.0000 | 1.0000 | 1.0000 |
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -359,7 +359,7 @@ Example Parameters Yielding Intricate Patterns When Using `copysign`:
 
 ### Special Constellations and Edge Cases of the Attractor
 
-Certain parameter sets lead to periodic or near-periodic orbits, even when using the `copysign` function. In these cases, the attractor's trajectory revisits a limited number of distinct points repeatedly, resulting in high-density cycles. Such cycles frequently occur at the attractor's boundary.
+Certain parameter sets lead to periodic or near-periodic orbits, even when using the `copysign` function. In these cases, the map's trajectory revisits a limited number of distinct points repeatedly, resulting in high-density cycles. Such cycles frequently occur at the map's boundary.
 
 Example Parameter Sets:
 
@@ -397,7 +397,7 @@ The pixel hit count simplifies to n / 3, where *n* is the number of iterations.
 
 **Observations:**  
 
-The 3-cycle structure dominates, with "high-density cycles" clustering along the attractor's extent boundaries.  
+The 3-cycle structure dominates, with "high-density cycles" clustering along the map's extent boundaries.  
 Note: Variations in the signs of ***a*** and ***b*** may lead to mirrored or symmetrical trajectories.
 
 ![3-cycle structure Extended](./Documentation/Figure_6.png)
@@ -406,14 +406,14 @@ Note: Variations in the signs of ***a*** and ***b*** may lead to mirrored or sym
 
 **Visualization Recommendation:**
 
-For edge cases, reduce the image resolution (e.g., 100×100) to better highlight the boundaries of the attractor.  
+For edge cases, reduce the image resolution (e.g., 100×100) to better highlight the boundaries of the map.  
 For example:
 
     def main(image_size=(100, 100), color_map='hot'):
 
 This scenario is an ideal use case for the features of the extended program variant, such as pixel hit count statistics, to analyze high-density cycle behavior.
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -427,7 +427,7 @@ Note: Since user interactions with the plot window, such as zooming, panning, or
         plt.pause(1)
         plt.close(fig)
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -445,7 +445,7 @@ Dummy calls are preliminary invocations of JIT-compiled functions that prompt th
 
 The parallel loop function `prange` from the Numba library is not suitable for cross-iteration dependencies, such as those encountered when iterating recursive functions. While it is possible to restructure the second pass to use prange for populating the image array, this could introduce race conditions—situations where multiple threads access and modify shared data simultaneously, leading to inconsistent or unpredictable results. Therefore, this approach was not implemented.
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ### Two-Pass Approach
 
@@ -522,7 +522,7 @@ Trade-Off: The trajectory points are computed twice — once for extent calculat
     # Dummy call to ensure the function is pre-compiled by the JIT compiler before it's called by the interpreter.
     _ = compute_trajectory_and_image(1.0, 1.0, 1.0, 2, (-1, 0, 0, 1), (2, 2))
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -556,9 +556,9 @@ No other feasible alternative one-pass methods offering substantial advantages h
 
 ### Recap
 
-Overall, the two-pass approach offers an excellent balance of speed, efficiency, and simplicity, making it ideal for attractor calculations that involve large number of iterations. While the trajectory points must be computed during both passes, this method successfully avoids the drawbacks associated with alternative solutions.
+Overall, the two-pass approach offers an excellent balance of speed, efficiency, and simplicity, making it ideal for map calculations that involve large number of iterations. While the trajectory points must be computed during both passes, this method successfully avoids the drawbacks associated with alternative solutions.
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ---
 
@@ -570,7 +570,7 @@ Overall, the two-pass approach offers an excellent balance of speed, efficiency,
 
 ## Enjoy the Exploration
 
-- Explore the attractor in three dimensions by mapping normalized density values along the Z-axis.  
+- Explore the map in three dimensions by mapping normalized density values along the Z-axis.  
 You can try `ax.contourf3D` (Filled Contours) or `ax.contour3D` (Unfilled Contours).
 
 - Experiment with different image resolutions, color maps, or ways of populating the image array beyond using the hit count to explore new visual perspectives.  
@@ -620,7 +620,7 @@ ISBN-10: 3922508502, ISBN-13: 978-3922508502.
 6. [Python Time Module](https://docs.python.org/3/library/time.html#module-time): Time access and conversions.
 7. [Python Resource Module](https://docs.python.org/3/library/resource.html): Interface for getting and setting resource limits.
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)
 
 ## Mathematical Appendix
 
@@ -711,4 +711,4 @@ $$
 
 [Back to Pixel-Based Density Approximation](#pixel-based-density-approximation)
 
-[Back to Table of Contents](#pixel-based-density-approximation-hopalong-attractor-python)
+[Back to Table of Contents](#pixel-based-density-approximation-hopalong-map-python)

@@ -6,7 +6,7 @@
 
 ![Header Image](./Documentation/Figure_0.png)
 
-> **Despite its common name, Hopalong is not an map.**
+> **Despite its common name, Hopalong is not an attractor.**
 > The map preserves area (Jacobian determinant 1), so nothing contracts onto an attracting set; the familiar picture is
 > the footprint of a single orbit from (0, 0), and other starting points can give different pictures.
 > For the regular and chaotic regions behind this, see [Hopalong Phase Space](https://github.com/ratwolfzero/hopalong_phase_space).
@@ -106,7 +106,7 @@ Core Algorithm:
 
 The algorithm consists of two main passes:
 
-- **First Pass**: Determines the spatial extent of the map trajectory.
+- **First Pass**: Determines the spatial extent of the orbit trajectory.
 
 - **Second Pass**: Maps the sequentially generated trajectory points in continuous space directly to a discrete pixel grid, keeping track of the number of pixel hits used to generate the density heatmap matrix.  
 For a more in-depth look, consult [Pixel-Based Density Approximation](#pixel-based-density-approximation)
@@ -195,7 +195,7 @@ Experimenting with different values of these parameters will yield diverse and i
 
 ### Output
 
-The programs generate a visual representation of the map trajectory as a density heatmap, where color intensity reflects the frequency of points visited (hit counts). Lighter areas indicate regions of higher density, highlighting the map's intricate structure. The generated density heatmap matrix also supports a 3D representation by mapping normalized density values along the Z-axis.
+The programs generate a visual representation of the orbit trajectory as a density heatmap, where color intensity reflects the frequency of points visited (hit counts). Lighter areas indicate regions of higher density, highlighting the map's intricate structure. The generated density heatmap matrix also supports a 3D representation by mapping normalized density values along the Z-axis.
 
 **Basic Version 2D**
 ![EBasic Version 2D](./Documentation/Figure_1.png)
@@ -359,7 +359,7 @@ Example Parameters Yielding Intricate Patterns When Using `copysign`:
 
 ### Special Constellations and Edge Cases of the Map
 
-Certain parameter sets lead to periodic or near-periodic orbits, even when using the `copysign` function. In these cases, the map's trajectory revisits a limited number of distinct points repeatedly, resulting in high-density cycles. Such cycles frequently occur at the map's boundary.
+Certain parameter sets lead to periodic or near-periodic orbits, even when using the `copysign` function. In these cases, the orbit's trajectory revisits a limited number of distinct points repeatedly, resulting in high-density cycles. Such cycles frequently occur at the map's boundary.
 
 Example Parameter Sets:
 

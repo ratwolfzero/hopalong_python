@@ -147,7 +147,7 @@ def setup_plot(ax, title=None, xlabel=None, ylabel=None):
 def render_trajectory_image(ax, img, extents, params, color_map):
     ax.imshow(img, origin='lower', cmap=color_map, extent=extents, interpolation='none')
 
-    title = 'Hopalong Attractor@ratwolf@2024\nParams: a={a}, b={b}, c={c}, n={n:_}'.format(**params)
+    title = 'Hopalong "Attractor"@ratwolf@2024\nParams: a={a}, b={b}, c={c}, n={n:_}'.format(**params)
     setup_plot(ax, title=title, xlabel='X (Cartesian)', ylabel='Y (Cartesian)')
 
 

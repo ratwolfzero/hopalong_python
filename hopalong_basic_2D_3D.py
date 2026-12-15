@@ -131,7 +131,7 @@ def render_2d_image(image, extents, params, color_map):
     ax = fig.add_subplot(111)
     img = ax.imshow(image, origin='lower', cmap=color_map, extent=extents, interpolation='none')
 
-    title = f'Hopalong Attractor@ratwolf@2024\nParams: a={params["a"]}, b={params["b"]}, c={params["c"]}, n={params["n"]:_}'
+    title = f'Hopalong "Attractor"@ratwolf@2024\nParams: a={params["a"]}, b={params["b"]}, c={params["c"]}, n={params["n"]:_}'
     setup_plot(ax, title, 'X (Cartesian)', 'Y (Cartesian)')
 
     colorbar(image, fig, ax, img)
@@ -151,7 +151,7 @@ def render_3d_image(image, extents, params, color_map):
     ax = fig.add_subplot(111, projection='3d')
     ax.contourf3D(x, y, z, levels=100, cmap=color_map)
 
-    title = f'Hopalong Attractor - 3D Density (Z) Plot\nParams: a={params["a"]}, b={params["b"]}, c={params["c"]}, n={params["n"]:_}'
+    title = f'Hopalong "Attractor"- 3D Density (Z) Plot\nParams: a={params["a"]}, b={params["b"]}, c={params["c"]}, n={params["n"]:_}'
     setup_plot(ax, title=title, xlabel='X', ylabel='Y', zlabel='Z', elev=75, azim=-95)
 
     plt.show()

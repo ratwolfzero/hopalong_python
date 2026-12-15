@@ -127,7 +127,7 @@ def render_trajectory_image(image, extents, params, color_map):
     ax = fig.add_subplot(111)
     img = ax.imshow(image, origin='lower', cmap=color_map, extent=extents, interpolation='none')
 
-    title = f'Hopalong Attractor@ratwolf@2024\nParams: a={params["a"]}, b={params["b"]}, c={params["c"]}, n={params["n"]:_}'
+    title = f'Hopalong "Attractor"@ratwolf@2024\nParams: a={params["a"]}, b={params["b"]}, c={params["c"]}, n={params["n"]:_}'
     setup_plot(ax, title, 'X (Cartesian)', 'Y (Cartesian)')
 
     colorbar(image, fig, ax, img)
